@@ -1,31 +1,51 @@
-# 🛵 RutaBase
+# RutaBase · Calculadora de envíos
 
-> Calculadora inteligente de envíos para revendedores
+**A browser-based delivery quote calculator for independent sellers and small businesses.**
 
-**RutaBase** es una herramienta web pensada para que vendedores independientes, revendedores y pequeños comercios calculen cuánto cobrar por un envío de manera consistente, rentable y profesional. Olvidate de calcular "a ojo" o perder plata en cada entrega.
+RutaBase estima cuánto cobrar por un envío con un desglose revisable. La persona ingresa distancia y tiempo y configura los costos de su operación para calcular una cotización consistente.
 
-## ✨ ¿Por qué RutaBase?
+![Cotización RutaBase con dos puntos ficticios, distancia, tiempo y desglose](docs/assets/cotizacion.webp)
 
-- **Precio justo al instante** – Calculá el costo de envío basado en combustible, tiempo, margen y condiciones del viaje.
-- **Sin improvisar** – El desglose detallado te da trazabilidad y confianza frente a tus clientes.
-- **Hecho para tu negocio** – Configurá tus propios parámetros: precio del combustible, consumo de tu vehículo, valor de tu hora, montos mínimos, redondeo y recargos por urgencia, lluvia, nocturnidad o zona complicada.
-- **Historial claro** – Guardá tus cotizaciones, reutilizalas y mantené un registro de todas tus entregas.
-- **Diseño limpio y rápido** – Interfaz sin distracciones, funciona perfecto en el celular mientras hacés los repartos.
+## Qué incluye
 
-## 🚀 MVP actual (sin backend)
+- Cotización con distancia de ida y vuelta para combustible, tiempo ingresado, margen, mínimo y redondeo hacia arriba.
+- Parámetros editables de precio de combustible, consumo, valor hora y recargos por urgencia, lluvia, nocturnidad o zona.
+- Historial local de hasta 50 cotizaciones y reutilización de una cotización anterior en el formulario.
 
-Esta es la primera versión funcional de RutaBase, construida 100% en el frontend para validar la idea sin depender de servidores ni bases de datos.
+## Arquitectura
 
-- **Cálculo automático** del precio final con ida y vuelta.
-- **Persistencia local** – Configuraciones e historial se guardan en tu navegador (localStorage).
-- **Recargos configurables** – Activá las condiciones especiales que apliquen en tu zona.
-- **Listo para el día a día** – Rápido, simple y profesional.
+```mermaid
+flowchart LR
+    Form["Pantalla Calculadora"] --> Rules["React Hook Form y Zod"]
+    Rules --> Pricing["Función de cálculo"]
+    Pricing --> Quote["Precio y desglose"]
+    Quote --> History["Historial en localStorage"]
+    Settings["Configuración local"] --> Pricing
+```
 
-## 🛠 Stack tecnológico
+| Ruta | Responsabilidad |
+|---|---|
+| `src/pantallas/`, `src/componentes/` | Inicio, calculadora, historial y configuración. |
+| `src/validaciones/` | Esquemas de los formularios. |
+| `src/utilidades/calcularPrecioEnvio.ts` | Lógica de cálculo independiente de la interfaz. |
+| `src/servicios/almacenamiento.ts` | Parámetros y cotizaciones en el navegador. |
 
-- [React](https://react.dev) + [TypeScript](https://www.typescriptlang.org/)
-- [Vite](https://vitejs.dev) para desarrollo ultrarrápido
-- [Tailwind CSS](https://tailwindcss.com) para estilos utilitarios
-- [React Hook Form](https://react-hook-form.com) + [Zod](https://zod.dev) para validaciones
-- [Lucide React](https://lucide.dev) para iconografía
-- [localStorage](https://developer.mozilla.org/es/docs/Web/API/Window/localStorage) como almacenamiento local
+React, TypeScript, React Router, Vite, Tailwind CSS, React Hook Form, Zod y Lucide.
+
+## Ejecutar y revisar
+
+Usá Node.js 24 para reproducir el entorno de revisión.
+
+```sh
+npm ci
+npm run dev -- --host 127.0.0.1
+npm run build
+```
+
+`npm run lint` ejecuta ESLint. El build ejecuta TypeScript y Vite. La revisión anterior registró pendientes de lint. El proyecto carece de script de testing automatizado, variables obligatorias, API y migraciones.
+
+## Alcance y privacidad
+
+MVP de frontend. Distancia y tiempo se ingresan manualmente. Los resultados son estimaciones configurables. El historial puede conservar las direcciones ingresadas en el navegador. Usá datos ficticios para demos y capturas.
+
+- [Demo estática de RutaBase](https://rutabase.netlify.app/)
